@@ -1,7 +1,8 @@
 name: Python
 
-on: 
-   workflow_dispatch:  
+on:
+  workflow_dispatch:       
+        
 
 jobs:
   build:
@@ -12,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 'realease/**'
+          ref: 'release/**' 
 
       - uses: actions/setup-python@v5
         with:
@@ -24,25 +25,27 @@ jobs:
       - name: Check
         run: python -m py_compile src/main.py
 
-  image: 
-    needs: build 
-    runs-on: ubuntu-latest 
-    defaults: 
-      run: 
-        working-directory: python 
-    
-    steps:
-      - uses: actions/checkout@v4 
-        with: 
-         ref: main 
-      - name: Build Docker image 
-        run: docker build -t python-api:ci . 
+      - name: Teste
+        run: pytest
 
-      - name: Run Docker container 
-        run: | 
-          docker run -d --name python-api -p 8080:8080 python-api:ci 
-          docker ps            
-          
-      - name: Checar Endpoint 
-        run: 
-          curl -f --retry 10 --retry-all-errors --retry-delay 2 <URL>
+  image:
+    needs: build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref:  'release/**'
+
+      - name: Build Docker image
+        run: docker build -t python-api:ci .
+
+      - name: Run Docker container
+        run: |
+          docker run -d --name python-api -p 8080:8080 python-api:ci
+          docker ps
+
+      - name: Checar Endpoint
+        run: curl -f --retry 10 --retry-all-errors --retry-delay 2 http://localhost:8080/healthy
