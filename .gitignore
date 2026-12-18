@@ -1,0 +1,26 @@
+# Respostas da prova
+.github/workflows/*-resposta.yml
+
+# Java
+java/target/
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/
+
+# Go
+go/app
+
+# SO / IDE
+.DS_Store
+.idea/
+.vscode/
+
+gabaritos/
+setup/
+testes/
+trabalho/
